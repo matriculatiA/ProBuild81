@@ -875,6 +875,9 @@ p { margin: 0 0 1em; color: var(--text-muted); }
 .footer-grid a:hover { color: var(--orange); }
 .footer-bottom { padding: 22px 0; text-align: center; }
 .footer-bottom p { color: #8494a6; font-size: 13px; margin: 0; }
+.footer-credit { white-space: nowrap; }
+.footer-credit a { color: #c9d4e0; font-weight: 700; }
+.footer-credit a:hover { color: var(--orange); }
 
 /* Toast */
 .toast {
