@@ -20,12 +20,27 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove('show'), 3500);
 }
 
+// Quote form: the site has no backend, so hand the request off to WhatsApp
+// with the message already written out; the visitor just taps Send.
+const WHATSAPP_NUMBER = '359879464465';
 const quoteForm = document.getElementById('quoteForm');
 if (quoteForm) {
   quoteForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    showToast('Благодарим ви! Ще се свържем с вас до 24 часа.');
-    quoteForm.reset();
+    const data = new FormData(quoteForm);
+    const lines = [
+      'Здравейте! Искам безплатна оферта.',
+      `Име: ${data.get('name').trim()}`,
+      `Телефон: ${data.get('phone').trim()}`,
+      `Услуга: ${data.get('service')}`,
+    ];
+    const city = (data.get('city') || '').trim();
+    if (city) lines.push(`Град: ${city}`);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const waWindow = window.open(url, '_blank');
+    if (waWindow) waWindow.opener = null;
+    else window.location.href = url;
+    showToast('Отваряме WhatsApp — натиснете „Изпрати“, за да ни пратите запитването.');
   });
 }
 
