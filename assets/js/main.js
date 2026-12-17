@@ -22,7 +22,7 @@ function showToast(message) {
 
 // Quote form: the site has no backend, so hand the request off to WhatsApp
 // with the message already written out; the visitor just taps Send.
-const WHATSAPP_NUMBER = '359879464465';
+const WHATSAPP_NUMBER = '359882444407'; // TEST number — switch back to 359879464465
 const quoteForm = document.getElementById('quoteForm');
 if (quoteForm) {
   quoteForm.addEventListener('submit', (e) => {
